@@ -413,8 +413,8 @@
 
       <section class="stats">
         <article class="card"><p class="kpi-title">Total Employés</p><p class="kpi-value" id="kpiTotal">0</p></article>
-        <article class="card"><p class="kpi-title">Active Employés</p><p class="kpi-value" id="kpiActive">0</p></article>
-        <article class="card"><p class="kpi-title">Employés on Leave</p><p class="kpi-value" id="kpiLeave">0</p></article>
+        <article class="card"><p class="kpi-title">Employés actifs</p><p class="kpi-value" id="kpiActive">0</p></article>
+        <article class="card"><p class="kpi-title">Employés en congé</p><p class="kpi-value" id="kpiLeave">0</p></article>
         <article class="card"><p class="kpi-title">New Employés This Month</p><p class="kpi-value" id="kpiNewMonth">0</p></article>
       </section>
 
@@ -428,9 +428,9 @@
         </select>
         <select id="statusFilter" class="select">
           <option value="">Statut</option>
-          <option value="Active">Active</option>
-          <option value="On Leave">On Leave</option>
-          <option value="Inactive">Inactive</option>
+          <option value="Active">Actif</option>
+          <option value="On Leave">En congé</option>
+          <option value="Inactive">Inactif</option>
         </select>
       </section>
 
@@ -457,11 +457,11 @@
         </div>
 
         <div class="pagination">
-          <button id="prevBtn" class="page-btn" type="button">&lt; Previous</button>
+          <button id="prevBtn" class="page-btn" type="button">&lt; Précédent</button>
           <button class="page-btn" data-page="1" type="button">1</button>
           <button class="page-btn" data-page="2" type="button">2</button>
           <button class="page-btn" data-page="3" type="button">3</button>
-          <button id="nextBtn" class="page-btn" type="button">Next &gt;</button>
+          <button id="nextBtn" class="page-btn" type="button">Suivant &gt;</button>
         </div>
       </div>
     </main>
@@ -487,15 +487,15 @@
           <div class="field"><label for="contractType">Contract Type</label><input id="contractType" required /></div>
           <div class="field"><label for="status">Statut</label>
             <select id="status" required>
-              <option value="Active">Active</option>
-              <option value="On Leave">On Leave</option>
-              <option value="Inactive">Inactive</option>
+              <option value="Active">Actif</option>
+              <option value="On Leave">En congé</option>
+              <option value="Inactive">Inactif</option>
             </select>
           </div>
         </div>
         <div class="modal-actions">
           <button class="btn" id="cancelModalBtn" type="button">Annuler</button>
-          <button class="btn primary" type="submit">Enregistrer Employee</button>
+          <button class="btn primary" type="submit">Enregistrer l'employé</button>
         </div>
       </form>
     </div>
@@ -525,8 +525,8 @@
       };
 
       const roles = {
-        hr_admin: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Rapports', 'Paramètres', 'Déconnexion'],
-        manager: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Rapports', 'Paramètres', 'Déconnexion'],
+        hr_admin: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion'],
+        manager: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Paramètres', 'Déconnexion'],
         employee: ['Tableau de bord', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
       };
 
@@ -562,7 +562,7 @@
             firstName: row.first_name || parts[0] || '',
             lastName: row.last_name || parts.slice(1).join(' ') || '',
             department: row.department || 'General',
-            position: row.position_title || 'Employee',
+            position: row.position_title || 'Employé',
             status: row.status || 'Active',
             hireDate: '',
             email: row.email || ''
@@ -578,6 +578,13 @@
         if (value === 'Active') return 'active';
         if (value === 'On Leave') return 'on-leave';
         return 'inactive';
+      }
+
+      function statusLabel(value) {
+        if (value === 'Active') return 'Actif';
+        if (value === 'On Leave') return 'En congé';
+        if (value === 'Inactive') return 'Inactif';
+        return value;
       }
 
       function filteredEmployees() {
@@ -679,7 +686,7 @@
             '<td>' + emp.firstName + ' ' + emp.lastName + '</td>',
             '<td>' + emp.department + '</td>',
             '<td>' + emp.position + '</td>',
-            '<td><span class="status ' + statusClass(emp.status) + '">' + emp.status + '</span></td>',
+            '<td><span class="status ' + statusClass(emp.status) + '">' + statusLabel(emp.status) + '</span></td>',
             '<td><div class="actions"><button class="action-btn" data-act="view" data-id="' + emp.id + '">Voir</button><button class="action-btn" data-act="edit" data-id="' + emp.id + '">Modifier</button><button class="action-btn delete" data-act="delete" data-id="' + emp.id + '">Supprimer</button></div></td>'
           ].join('');
           tbody.appendChild(tr);
@@ -716,10 +723,6 @@
             }
             if (item === 'Paie') {
               window.location.href = './payroll.html';
-              return;
-            }
-            if (item === 'Rapports') {
-              window.location.href = './reports.html';
               return;
             }
             if (item === 'Paramètres') {
@@ -816,6 +819,17 @@
       modalBackdrop.addEventListener('click', function (event) {
         if (event.target === modalBackdrop) closeModal();
       });
+
+      (function handleQuickAction() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('action') !== 'add') return;
+        openModal();
+        const focusId = params.get('focus');
+        if (focusId) {
+          const field = document.getElementById(focusId);
+          if (field) field.focus();
+        }
+      })();
 
       employeeForm.addEventListener('submit', async function (event) {
         event.preventDefault();

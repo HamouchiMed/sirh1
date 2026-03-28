@@ -6,11 +6,14 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root{--bg:#f2f6ff;--card:#fff;--p:#2e66ff;--p2:#5c8bff;--t:#132a63;--m:#6f7da6;--sh:0 16px 36px rgba(26,74,184,.12)}*{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(900px 500px at -10% -20%,#dbe6ff 0,transparent 65%),radial-gradient(900px 500px at 110% 120%,#dae6ff 0,transparent 65%),var(--bg);color:var(--t);height:100vh;overflow:hidden}
-.page{height:100vh;display:grid;grid-template-columns:250px 1fr;gap:14px;padding:10px}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(900px 500px at -10% -20%,#dbe6ff 0,transparent 65%),radial-gradient(900px 500px at 110% 120%,#dae6ff 0,transparent 65%),var(--bg);color:var(--t);min-height:100vh;overflow:auto}
+.page{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;padding:10px}
 .sidebar{background:linear-gradient(170deg,#1f4fce,#2d67f6 64%,#4d82ff);color:#fff;border-radius:22px;box-shadow:var(--sh);padding:14px;height:calc(100vh - 20px);position:sticky;top:10px;overflow:auto}
-.sidebar h3{margin:6px 8px 12px}.menu{display:grid;gap:7px}.menu-item{border:0;background:transparent;color:#e8efff;text-align:left;padding:10px;border-radius:10px;cursor:pointer;font-weight:600}.menu-item.active,.menu-item:hover{background:rgba(255,255,255,.18)}
-.main{background:rgba(255,255,255,.86);border:1px solid #edf2ff;border-radius:22px;box-shadow:var(--sh);padding:12px;height:calc(100vh - 20px);overflow:auto}
+.sidebar h3{margin:6px 8px 12px}.menu{display:grid;gap:7px}.menu-item{display:block;border:0;background:transparent;color:#e8efff;text-align:left;padding:10px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none}.menu-item.active,.menu-item:hover{background:rgba(255,255,255,.18)}
+.main{background:rgba(255,255,255,.86);border:1px solid #edf2ff;border-radius:22px;box-shadow:var(--sh);padding:12px;min-height:calc(100vh - 20px);overflow:auto}
+.mobile-bar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.drawer-btn{border:1px solid #d7e4ff;background:#f5f9ff;color:#204da5;border-radius:10px;padding:8px 10px;font-weight:800;cursor:pointer}
+.drawer-backdrop{display:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.title{margin:0;font-size:1.35rem}
 .btn{border:1px solid #d7e4ff;background:#f5f9ff;color:#204da5;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--p),var(--p2));border:0;color:#fff}.btn.bad{background:#fff1f1;border-color:#ffc9c9;color:#b42318}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.card{background:var(--card);border:1px solid #e5ecff;border-radius:14px;padding:10px;box-shadow:0 8px 18px rgba(25,66,161,.08)}.k1{margin:0;color:var(--m);font-size:.85rem}.k2{margin:6px 0 0;font-size:1.35rem;font-weight:800}
@@ -25,33 +28,35 @@ body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient
 .back{position:fixed;inset:0;background:rgba(12,27,71,.45);display:none;place-items:center;padding:12px;z-index:30}.back.open{display:grid}.modal{width:min(820px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid #e5ecff;border-radius:16px;box-shadow:0 20px 46px rgba(20,56,147,.3);padding:12px}
 .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f{display:grid;gap:5px}.f.full{grid-column:1/-1}.f input,.f select,.f textarea{border:1px solid #dbe5ff;border-radius:9px;background:#fbfdff;padding:9px}.f textarea{min-height:82px}
 .mini{width:100%;border-collapse:collapse}.mini th,.mini td{padding:7px;border-bottom:1px solid #edf2ff;font-size:.84rem}
-@media(max-width:1120px){body{height:auto;overflow:auto}.page{grid-template-columns:1fr;height:auto}.sidebar{position:static;height:auto;overflow:visible}.main{height:auto;overflow:visible}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls,.charts,.layout{grid-template-columns:1fr}.templates{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr 1fr}}
+@media(max-width:1120px){body{height:auto;overflow:auto}.page{grid-template-columns:1fr;height:auto}.mobile-bar{display:flex}.drawer-backdrop{position:fixed;inset:0;background:rgba(12,27,71,.45);z-index:20}.drawer-backdrop.open{display:block}.sidebar{position:fixed;left:10px;top:10px;bottom:10px;width:min(320px,calc(100vw - 20px));height:auto;overflow:auto;z-index:21;transform:translateX(calc(-100% - 20px));transition:transform .22s ease}.sidebar.open{transform:translateX(0)}.main{height:auto;overflow:visible}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls,.charts,.layout{grid-template-columns:1fr}.templates{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.stats,.controls,.fg,.templates,.menu{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <section class="page">
-  <aside class="sidebar"><h3>SIRH</h3><nav id="menu" class="menu"></nav></aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside class="sidebar"><h3>SIRH</h3><nav id="menu" class="menu"><a class="menu-item" href="./dashboard.html">Tableau de bord</a><a class="menu-item" href="./employees.html">Employés</a><a class="menu-item" href="./departments.html">Départements</a><a class="menu-item" href="./attendance.html">Présence</a><a class="menu-item" href="./leave-management.html">Gestion des congés</a><a class="menu-item" href="./payroll.html">Paie</a><a class="menu-item active" href="./reports.html">Rapports</a><a class="menu-item" href="./settings.html">Paramètres</a><a class="menu-item" href="./index.html" data-logout="1">Déconnexion</a></nav></aside>
   <main class="main">
+    <div class="mobile-bar"><button id="drawerBtn" class="drawer-btn">Menu</button><strong>Rapports</strong></div>
     <div class="row"><h1 class="title">Rapports et analyses</h1><div class="row"><button id="createBtn" class="btn primary">+ Créer un rapport</button><button id="pdfBtn" class="btn">Exporter en PDF</button><button id="xlsBtn" class="btn">Exporter en Excel</button></div></div>
     <section class="stats"><article class="card"><p class="k1">Total des rapports</p><p id="kTotalRapports" class="k2">0</p></article><article class="card"><p class="k1">Générés ce mois</p><p id="kGeneratedMonth" class="k2">0</p></article><article class="card"><p class="k1">Rapports planifiés</p><p id="kScheduledRapports" class="k2">0</p></article><article class="card"><p class="k1">Type le plus utilisé</p><p id="kMostUsedType" class="k2">-</p></article></section>
     <section class="controls"><input id="q" class="in" placeholder="Rechercher un rapport..."><select id="typ" class="in"><option value="">Type de rapport</option><option value="Employee Report">Rapport employés</option><option value="Attendance Report">Rapport de présence</option><option value="Leave Report">Rapport de congés</option><option value="Payroll Report">Rapport de paie</option><option value="Department Report">Rapport département</option><option value="Custom Report">Rapport personnalisé</option></select><select id="dep" class="in"><option value="">Département</option></select><input id="dr" class="in" type="date"><select id="st" class="in"><option value="">Statut</option><option value="Ready">Prêt</option><option value="Processing">En traitement</option><option value="Scheduled">Planifié</option><option value="Failed">Échoué</option></select></section>
 
     <section class="layout">
       <div class="stack">
-        <div class="table"><table><thead><tr><th>Report Nom</th><th>Report Type</th><th>Département</th><th>Generated Date</th><th>Created By</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
-        <div class="pager"><button id="prev" class="pg">&lt; Previous</button><button class="pg" data-p="1">1</button><button class="pg" data-p="2">2</button><button class="pg" data-p="3">3</button><button id="next" class="pg">Next &gt;</button></div>
+        <div class="table"><table><thead><tr><th>Nom du rapport</th><th>Type de rapport</th><th>Département</th><th>Date de génération</th><th>Créé par</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <div class="pager"><button id="prev" class="pg">&lt; Précédent</button><button class="pg" data-p="1">1</button><button class="pg" data-p="2">2</button><button class="pg" data-p="3">3</button><button id="next" class="pg">Suivant &gt;</button></div>
         <article class="card"><h3 style="margin:0 0 8px">Aperçu analytique RH</h3><div class="charts"><div class="card"><canvas id="gChart"></canvas></div><div class="card"><canvas id="aChart"></canvas></div><div class="card"><canvas id="lChart"></canvas></div><div class="card"><canvas id="pChart"></canvas></div><div class="card full"><canvas id="dChart"></canvas></div></div></article>
       </div>
       <div class="stack">
-        <article class="card"><h3 style="margin:0 0 8px">Quick Report Templates</h3><div class="templates" id="tpls"></div></article>
+        <article class="card"><h3 style="margin:0 0 8px">Modèles rapides de rapport</h3><div class="templates" id="tpls"></div></article>
         <article class="card"><h3 style="margin:0 0 8px">Rapports planifiés</h3><ul id="scheduledList" style="margin:0;padding-left:18px;display:grid;gap:6px"></ul></article>
       </div>
     </section>
   </main>
 </section>
 
-<div id="createModal" class="back"><div class="modal"><div class="mh"><h3 style="margin:0">Créer un rapport</h3><button id="createFermer" class="btn">Fermer</button></div><form id="createForm"><div class="fg"><label class="f">Report Nom<input id="rName" required></label><label class="f">Report Type<select id="rType"><option>Employee Report</option><option>Présence Report</option><option>Leave Report</option><option>Paie Report</option><option>Département Report</option><option>Custom Report</option></select></label><label class="f">Département<input id="rDep" required></label><label class="f">Date Range<input id="rRange" placeholder="2026-05-01 to 2026-05-31" required></label><label class="f">Output Format<select id="rFmt"><option>PDF</option><option>Excel</option><option>CSV</option></select></label><label class="f">Include Charts<input id="rCharts" type="checkbox"></label><label class="f">Include Employee Details<input id="rDetails" type="checkbox"></label><label class="f full">Notes<textarea id="rNotes"></textarea></label></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="createAnnuler" type="button" class="btn">Annuler</button><button type="submit" class="btn primary">Générer un rapport</button></div></form></div></div>
+<div id="createModal" class="back"><div class="modal"><div class="mh"><h3 style="margin:0">Créer un rapport</h3><button id="createFermer" class="btn">Fermer</button></div><form id="createForm"><div class="fg"><label class="f">Nom du rapport<input id="rName" required></label><label class="f">Type de rapport<select id="rType"><option>Employee Report</option><option>Attendance Report</option><option>Leave Report</option><option>Payroll Report</option><option>Department Report</option><option>Custom Report</option></select></label><label class="f">Département<input id="rDep" required></label><label class="f">Période<input id="rRange" placeholder="2026-05-01 à 2026-05-31" required></label><label class="f">Format de sortie<select id="rFmt"><option>PDF</option><option>Excel</option><option>CSV</option></select></label><label class="f">Inclure les graphiques<input id="rCharts" type="checkbox"></label><label class="f">Inclure les détails des employés<input id="rDetails" type="checkbox"></label><label class="f full">Notes<textarea id="rNotes"></textarea></label></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="createAnnuler" type="button" class="btn">Annuler</button><button type="submit" class="btn primary">Générer un rapport</button></div></form></div></div>
 
 <div id="viewModal" class="back"><div class="modal"><div class="mh"><h3 style="margin:0" id="vTitle">Aperçu du rapport</h3><button id="viewFermer" class="btn">Fermer</button></div><p id="vRange" style="margin:0 0 8px;color:#6f7da6"></p><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 8px"><article class="card"><p class="k1">Records</p><p class="k2" style="font-size:1.1rem">128</p></article><article class="card"><p class="k1">Coverage</p><p class="k2" style="font-size:1.1rem">97%</p></article><article class="card"><p class="k1">Alerts</p><p class="k2" style="font-size:1.1rem">3</p></article></div><div class="card"><canvas id="vChart"></canvas></div><table class="mini" style="margin-top:8px"><thead><tr><th>Metric</th><th>Value</th><th>Trend</th></tr></thead><tbody><tr><td>Total Employés</td><td>63</td><td>+5</td></tr><tr><td>Présence Rate</td><td>96%</td><td>+1%</td></tr><tr><td>Leave Requests</td><td>11</td><td>-2</td></tr></tbody></table><div class="row" style="justify-content:flex-end;margin-top:8px"><button id="vTélécharger" class="btn primary">Télécharger</button></div></div></div>
 
@@ -62,31 +67,102 @@ window.__REPORTS_NATIVE_DB=true;
 const API_BASE=window.location.protocol==='file:'?'http://localhost:3002':'';
 const S={p:1,ps:5,charts:[],vchart:null,rows:[]};
 const $=id=>document.getElementById(id);const menu=$('menu');
-async function api(path,opts){const r=await fetch(API_BASE+path,opts);if(!r.ok)throw new Error(await r.text());return r.json()}
-['Tableau de bord','Employés','Départements','Présence','Gestion des congés','Paie','Rapports','Paramètres','Déconnexion'].forEach(it=>{const b=document.createElement('button');b.className='menu-item'+(it==='Rapports'?' active':'');b.textContent=it;b.onclick=()=>{if(it==='Tableau de bord')location.href='./dashboard.html';if(it==='Employés')location.href='./employees.html';if(it==='Départements')location.href='./departments.html';if(it==='Présence')location.href='./attendance.html';if(it==='Gestion des congés')location.href='./leave-management.html';if(it==='Paie')location.href='./payroll.html';if(it==='Rapports')location.href='./reports.html';if(it==='Paramètres')location.href='./settings.html';if(it==='Déconnexion'){sessionStorage.clear();location.href='./index.html'}};menu.appendChild(b)})
+const sidebar=document.querySelector('.sidebar');
+const drawerBtn=$('drawerBtn');
+const drawerBackdrop=$('drawerBackdrop');
+const REPORTS_STORE_KEY='sirh_reports_demo';
+const REPORTS_SEED=[
+  {id:1,report_name:'Payroll Overview May 2026',report_type:'Payroll Report',department_scope:'Finance',generated_date:'2026-05-29',created_by:'HR Admin',status:'Ready'},
+  {id:2,report_name:'Monthly Attendance Summary',report_type:'Attendance Report',department_scope:'All Departments',generated_date:'2026-05-29',created_by:'HR Admin',status:'Ready'},
+  {id:3,report_name:'Leave Requests Q2',report_type:'Leave Report',department_scope:'All Departments',generated_date:'2026-05-27',created_by:'Manager',status:'Processing'},
+  {id:4,report_name:'Payroll Overview May 2026',report_type:'Payroll Report',department_scope:'Finance',generated_date:'2026-05-29',created_by:'HR Admin',status:'Ready'}
+];
+function readReportsStore(){try{const raw=localStorage.getItem(REPORTS_STORE_KEY);if(raw){return JSON.parse(raw)}}catch(err){}localStorage.setItem(REPORTS_STORE_KEY,JSON.stringify(REPORTS_SEED));return REPORTS_SEED.slice()}
+function writeReportsStore(rows){localStorage.setItem(REPORTS_STORE_KEY,JSON.stringify(rows))}
+async function api(path,opts){
+  try{
+    const r=await fetch(API_BASE+path,opts);
+    if(!r.ok){
+      let message='Erreur serveur';
+      try{
+        const data=await r.json();
+        message=data.message||message;
+      }catch(err){
+        message=await r.text()||message;
+      }
+      throw new Error(message)
+    }
+    return r.json()
+  }catch(err){
+    if(path==='/api/reports'&&!opts)return readReportsStore();
+    if(path==='/api/reports'&&opts&&opts.method==='POST'){
+      const rows=readReportsStore();
+      const payload=JSON.parse(opts.body||'{}');
+      rows.unshift({
+        id:Date.now(),
+        report_name:payload.reportName||'Nouveau rapport',
+        report_type:payload.reportType||'Custom Report',
+        department_scope:payload.department||'All Departments',
+        generated_date:new Date().toISOString().slice(0,10),
+        created_by:payload.createdBy||'HR Admin',
+        status:payload.status||'Processing'
+      });
+      writeReportsStore(rows);
+      return {ok:true}
+    }
+    if(path.startsWith('/api/reports/')&&opts&&opts.method==='DELETE'){
+      const id=Number(path.split('/').pop());
+      const rows=readReportsStore().filter(r=>Number(r.id)!==id);
+      writeReportsStore(rows);
+      return {ok:true}
+    }
+    throw err
+  }
+}
+menu.querySelectorAll('[data-logout]').forEach(link=>{link.addEventListener('click',()=>{sessionStorage.clear()})})
+function closeDrawer(){sidebar.classList.remove('open');drawerBackdrop.classList.remove('open')}
+function toggleDrawer(){sidebar.classList.toggle('open');drawerBackdrop.classList.toggle('open')}
+if(drawerBtn){drawerBtn.onclick=toggleDrawer}
+if(drawerBackdrop){drawerBackdrop.onclick=closeDrawer}
+window.addEventListener('resize',()=>{if(window.innerWidth>1120)closeDrawer()})
 const q=$('q'),typ=$('typ'),dep=$('dep'),dr=$('dr'),st=$('st'),tb=$('tb');
 function cls(v){return v==='Ready'?'ready':v==='Processing'?'processing':v==='Scheduled'?'scheduled':'failed'}
+function statusLabel(v){return v==='Ready'?'Prêt':v==='Processing'?'En traitement':v==='Scheduled'?'Planifié':v==='Failed'?'Échoué':v}
+function reportTypeLabel(v){return v==='Employee Report'?'Rapport employés':v==='Attendance Report'?'Rapport de présence':v==='Leave Report'?'Rapport de congés':v==='Payroll Report'?'Rapport de paie':v==='Department Report'?'Rapport département':v==='Custom Report'?'Rapport personnalisé':v}
+function departmentLabel(v){return v==='All Departments'?'Tous les départements':v==='Finance'?'Finance':v||''}
+function reportNameLabel(v){return v==='Payroll Overview May 2026'?'Aperçu de la paie mai 2026':v==='Monthly Attendance Summary'?'Résumé mensuel de présence':v==='Leave Requests Q2'?'Demandes de congé T2':v:v}
 function fillDep(){const cur=dep.value;dep.innerHTML='<option value="">Département</option>';[...new Set(S.rows.map(r=>r.d))].sort().forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;dep.appendChild(o)});dep.value=cur}
 function filt(){const qq=q.value.trim().toLowerCase();return S.rows.filter(r=>(!qq||r.n.toLowerCase().includes(qq))&&(!typ.value||r.t===typ.value)&&(!dep.value||r.d===dep.value)&&(!dr.value||r.g===dr.value)&&(!st.value||r.s===st.value))}
 function pg(total){const tp=Math.max(1,Math.ceil(total/S.ps));if(S.p>tp)S.p=tp;if(S.p<1)S.p=1;document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('active',+b.dataset.p===S.p));$('prev').disabled=S.p<=1;$('next').disabled=S.p>=tp}
-function draw(){const f=filt();pg(f.length);const rows=f.slice((S.p-1)*S.ps,S.p*S.ps);tb.innerHTML='';if(!rows.length)return tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#6f7da6">Aucun rapport trouvé.</td></tr>';rows.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${r.n}</td><td>${r.t}</td><td>${r.d}</td><td>${new Date(r.g).toLocaleDateString('en-GB')}</td><td>${r.c}</td><td><span class="status ${cls(r.s)}">${r.s}</span></td><td><div class="actions"><button class="ab" data-a="view" data-id="${r.id}">Voir</button><button class="ab" data-a="dl" data-id="${r.id}">Télécharger</button><button class="ab" data-a="del" data-id="${r.id}">Supprimer</button></div></td></tr>`)} )}
-function csv(rows,name){const h=['Report Nom','Report Type','Département','Generated Date','Created By','Statut'];const lines=[h].concat(rows.map(r=>[r.n,r.t,r.d,r.g,r.c,r.s])).map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const b=new Blob([lines],{type:'text/csv;charset=utf-8;'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u)}
+function draw(){const f=filt();pg(f.length);const rows=f.slice((S.p-1)*S.ps,S.p*S.ps);tb.innerHTML='';if(!rows.length)return tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:#6f7da6">Aucun rapport trouvé.</td></tr>';rows.forEach(r=>{tb.insertAdjacentHTML('beforeend',`<tr><td>${reportNameLabel(r.n)}</td><td>${reportTypeLabel(r.t)}</td><td>${departmentLabel(r.d)}</td><td>${new Date(r.g).toLocaleDateString('en-GB')}</td><td>${r.c}</td><td><span class="status ${cls(r.s)}">${statusLabel(r.s)}</span></td><td><div class="actions"><button class="ab" data-a="view" data-id="${r.id}">Voir</button><button class="ab" data-a="dl" data-id="${r.id}">Télécharger</button><button class="ab" data-a="del" data-id="${r.id}">Supprimer</button></div></td></tr>`)} )}
+function csv(rows,name){const h=['Nom du rapport','Type de rapport','Département','Date de génération','Créé par','Statut'];const lines=[h].concat(rows.map(r=>[reportNameLabel(r.n),reportTypeLabel(r.t),departmentLabel(r.d),r.g,r.c,statusLabel(r.s)])).map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const b=new Blob([lines],{type:'text/csv;charset=utf-8;'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u)}
 function open(id){$(id).classList.add('open')}function close(id){$(id).classList.remove('open')}
-function templates(){const list=['Employee Report','Présence Report','Leave Summary','Paie Summary','Département Overview'];$('tpls').innerHTML='';list.forEach(n=>$('tpls').insertAdjacentHTML('beforeend',`<div class="tpl"><b>${n}</b><div style="margin-top:6px"><button class="btn" data-tpl="${n}">Generate</button></div></div>`))}
-function updateOverview(){const total=S.rows.length;const now=new Date();const m=String(now.getMonth()+1).padStart(2,'0');const y=String(now.getFullYear());const generated=S.rows.filter(r=>r.g&&r.g.startsWith(y+'-'+m)).length;const scheduled=S.rows.filter(r=>r.s==='Scheduled').length;const byType={};S.rows.forEach(r=>{byType[r.t]=(byType[r.t]||0)+1});const most=Object.keys(byType).sort((a,b)=>byType[b]-byType[a])[0]||'-';$('kTotalRapports').textContent=total;$('kGeneratedMonth').textContent=generated;$('kScheduledRapports').textContent=scheduled;$('kMostUsedType').textContent=most;const sl=$('scheduledList');sl.innerHTML='';const sch=S.rows.filter(r=>r.s==='Scheduled').slice(0,3);if(!sch.length){sl.innerHTML='<li>No scheduled reports.</li>'}else{sch.forEach(r=>sl.insertAdjacentHTML('beforeend',`<li>${r.n} - <b>Next run: ${new Date(r.g).toLocaleDateString('en-GB')}</b></li>`))}}
-function destroyCharts(){S.charts.forEach(c=>c.destroy());S.charts=[]}
-function charts(){destroyCharts();S.charts.push(new Chart($('gChart'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Employee Growth Trend',data:[40,45,50,58,63],borderColor:'#2e66ff',backgroundColor:'rgba(46,102,255,.14)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('aChart'),{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri'],datasets:[{label:'Présence Trend',data:[95,97,93,96,98],borderColor:'#12b76a',backgroundColor:'rgba(18,183,106,.12)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('lChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Leave Requests Trend',data:[8,12,10,15,11],backgroundColor:'#f59e0b'}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('pChart'),{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Paie Trend',data:[42000,44500,45200,47000,48500],borderColor:'#5c8bff',backgroundColor:'rgba(92,139,255,.13)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('dChart'),{type:'doughnut',data:{labels:['HR','IT','Finance','Marketing'],datasets:[{data:[8,15,6,10],backgroundColor:['#2e66ff','#5c8bff','#8db0ff','#c7d8ff']}]},options:{responsive:true,maintainAspectRatio:false}}))}
-function view(id){const r=S.rows.find(x=>x.id===id);if(!r)return;$('vTitle').textContent=r.n;$('vRange').textContent='Date range: 01/05/2026 - 31/05/2026';if(S.vchart)S.vchart.destroy();S.vchart=new Chart($('vChart'),{type:'bar',data:{labels:['Metric A','Metric B','Metric C'],datasets:[{label:'Preview',data:[63,96,11],backgroundColor:['#2e66ff','#12b76a','#f59e0b']}]},options:{responsive:true,maintainAspectRatio:false}});open('viewModal')}
+function templates(){const list=['Rapport employés','Rapport de présence','Résumé des congés','Résumé de la paie',"Vue d'ensemble des départements"];$('tpls').innerHTML='';list.forEach(n=>$('tpls').insertAdjacentHTML('beforeend',`<div class="tpl"><b>${n}</b><div style="margin-top:6px"><button class="btn" data-tpl="${n}">Générer</button></div></div>`))}
+function templatePayload(name){
+  if(name==='Rapport employés')return {reportName:'Rapport employés',reportType:'Employee Report',department:'All Departments'};
+  if(name==='Rapport de présence')return {reportName:'Rapport de présence',reportType:'Attendance Report',department:'All Departments'};
+  if(name==='Résumé des congés')return {reportName:'Résumé des congés',reportType:'Leave Report',department:'All Departments'};
+  if(name==='Résumé de la paie')return {reportName:'Résumé de la paie',reportType:'Payroll Report',department:'Finance'};
+  return {reportName:"Vue d'ensemble des départements",reportType:'Department Report',department:'All Departments'}
+}
+function mapRows(rows){return rows.map(r=>({id:r.id,n:r.report_name,t:r.report_type,d:r.department_scope||'All Departments',g:(r.generated_date?String(r.generated_date).slice(0,10):new Date().toISOString().slice(0,10)),c:r.created_by||'HR Admin',s:r.status}))}
+function renderDemoData(){S.rows=mapRows(readReportsStore());S.p=1;fillDep();updateOverview();draw()}
+function updateOverview(){const total=S.rows.length;const now=new Date();const m=String(now.getMonth()+1).padStart(2,'0');const y=String(now.getFullYear());const generated=S.rows.filter(r=>r.g&&r.g.startsWith(y+'-'+m)).length;const scheduled=S.rows.filter(r=>r.s==='Scheduled').length;const byType={};S.rows.forEach(r=>{byType[r.t]=(byType[r.t]||0)+1});const most=Object.keys(byType).sort((a,b)=>byType[b]-byType[a])[0]||'-';$('kTotalRapports').textContent=total;$('kGeneratedMonth').textContent=generated;$('kScheduledRapports').textContent=scheduled;$('kMostUsedType').textContent=reportTypeLabel(most);const sl=$('scheduledList');sl.innerHTML='';const sch=S.rows.filter(r=>r.s==='Scheduled').slice(0,3);if(!sch.length){sl.innerHTML='<li>Aucun rapport planifié.</li>'}else{sch.forEach(r=>sl.insertAdjacentHTML('beforeend',`<li>${reportNameLabel(r.n)} - <b>Prochaine exécution : ${new Date(r.g).toLocaleDateString('en-GB')}</b></li>`))}}
+function destroyCharts(){S.charts.forEach(c=>{if(c&&typeof c.destroy==='function')c.destroy()});S.charts=[]}
+function renderChartFallback(id,message){const el=$(id);if(!el)return;const card=el.closest('.card');if(card)card.innerHTML=`<div style="display:grid;place-items:center;min-height:180px;color:#6f7da6;font-weight:600;text-align:center;padding:12px">${message}</div>`}
+function charts(){destroyCharts();if(typeof Chart==='undefined'){['gChart','aChart','lChart','pChart','dChart'].forEach(id=>renderChartFallback(id,'Graphique indisponible hors ligne.'));return}S.charts.push(new Chart($('gChart'),{type:'line',data:{labels:['Jan','Fév','Mar','Avr','Mai'],datasets:[{label:'Tendance de croissance des employés',data:[40,45,50,58,63],borderColor:'#2e66ff',backgroundColor:'rgba(46,102,255,.14)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('aChart'),{type:'line',data:{labels:['Lun','Mar','Mer','Jeu','Ven'],datasets:[{label:'Tendance de présence',data:[95,97,93,96,98],borderColor:'#12b76a',backgroundColor:'rgba(18,183,106,.12)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('lChart'),{type:'bar',data:{labels:['Jan','Fév','Mar','Avr','Mai'],datasets:[{label:'Tendance des demandes de congé',data:[8,12,10,15,11],backgroundColor:'#f59e0b'}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('pChart'),{type:'line',data:{labels:['Jan','Fév','Mar','Avr','Mai'],datasets:[{label:'Tendance de la paie',data:[42000,44500,45200,47000,48500],borderColor:'#5c8bff',backgroundColor:'rgba(92,139,255,.13)',fill:true,tension:.35}]},options:{responsive:true,maintainAspectRatio:false}}));S.charts.push(new Chart($('dChart'),{type:'doughnut',data:{labels:['RH','IT','Finance','Marketing'],datasets:[{data:[8,15,6,10],backgroundColor:['#2e66ff','#5c8bff','#8db0ff','#c7d8ff']}]},options:{responsive:true,maintainAspectRatio:false}}))}
+function view(id){const r=S.rows.find(x=>x.id===id);if(!r)return;$('vTitle').textContent=reportNameLabel(r.n);$('vRange').textContent='Période : 01/05/2026 - 31/05/2026';if(S.vchart&&typeof S.vchart.destroy==='function')S.vchart.destroy();if(typeof Chart==='undefined'){const card=$('vChart').closest('.card');if(card)card.innerHTML='<div style="display:grid;place-items:center;min-height:180px;color:#6f7da6;font-weight:600;text-align:center;padding:12px">Aperçu graphique indisponible hors ligne.</div>'}else{S.vchart=new Chart($('vChart'),{type:'bar',data:{labels:['Métrique A','Métrique B','Métrique C'],datasets:[{label:'Aperçu',data:[63,96,11],backgroundColor:['#2e66ff','#12b76a','#f59e0b']}]},options:{responsive:true,maintainAspectRatio:false}})}open('viewModal')}
 [q,typ,dep,dr,st].forEach(el=>el.addEventListener('input',()=>{S.p=1;draw()}));
-$('tb').addEventListener('click',async e=>{const id=+e.target.getAttribute('data-id');if(!id)return;const a=e.target.getAttribute('data-a');if(a==='view')return view(id);if(a==='dl')return alert('Report downloaded (demo).');if(a==='del'){try{await api('/api/reports/'+id,{method:'DELETE'});await loadRows()}catch(err){alert('Supprimer failed: '+err.message)}return}})
-$('tpls').addEventListener('click',e=>{const t=e.target.getAttribute('data-tpl');if(t)alert(t+' generated (demo).')})
+$('tb').addEventListener('click',async e=>{const id=+e.target.getAttribute('data-id');if(!id)return;const a=e.target.getAttribute('data-a');if(a==='view')return view(id);if(a==='dl')return alert('Rapport téléchargé (démo).');if(a==='del'){try{await api('/api/reports/'+id,{method:'DELETE'});await loadRows()}catch(err){alert('La suppression a échoué : '+err.message)}return}})
+$('tpls').addEventListener('click',async e=>{const t=e.target.getAttribute('data-tpl');if(!t)return;try{const payload=templatePayload(t);await api('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reportName:payload.reportName,reportType:payload.reportType,department:payload.department,createdBy:sessionStorage.getItem('sirh_user_name')||'HR Admin',status:'Processing'})});await loadRows();alert(t+' créé avec succès.')}catch(err){alert('La génération du modèle a échoué : '+err.message)}})
 $('prev').onclick=()=>{if(S.p>1){S.p--;draw()}};$('next').onclick=()=>{S.p++;draw()};document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.p=+b.dataset.p;draw()})
 $('createBtn').onclick=()=>open('createModal');$('createFermer').onclick=()=>close('createModal');$('createAnnuler').onclick=()=>close('createModal');$('createModal').onclick=e=>{if(e.target.id==='createModal')close('createModal')}
-$('createForm').onsubmit=async e=>{e.preventDefault();if(!$('rName').value||!$('rDep').value||!$('rRange').value)return alert('Veuillez remplir tous les champs obligatoires.');try{await api('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reportName:$('rName').value.trim(),reportType:$('rType').value,department:$('rDep').value.trim(),createdBy:'HR Admin',status:'Processing'})});await loadRows();$('createForm').reset();close('createModal')}catch(err){alert('Create failed: '+err.message)}}
-$('viewFermer').onclick=()=>close('viewModal');$('viewModal').onclick=e=>{if(e.target.id==='viewModal')close('viewModal')};$('vTélécharger').onclick=()=>alert('Report preview downloaded (demo).')
+$('createForm').onsubmit=async e=>{e.preventDefault();if(!$('rName').value||!$('rDep').value||!$('rRange').value)return alert('Veuillez remplir tous les champs obligatoires.');try{await api('/api/reports',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reportName:$('rName').value.trim(),reportType:$('rType').value,department:$('rDep').value.trim(),createdBy:sessionStorage.getItem('sirh_user_name')||'HR Admin',status:'Processing'})});await loadRows();$('createForm').reset();close('createModal')}catch(err){alert('La création a échoué : '+err.message)}}
+$('viewFermer').onclick=()=>close('viewModal');$('viewModal').onclick=e=>{if(e.target.id==='viewModal')close('viewModal')};$('vTélécharger').onclick=()=>alert("L'aperçu du rapport a été téléchargé (démo).")
 $('pdfBtn').onclick=()=>print();$('xlsBtn').onclick=()=>csv(filt(),'reports_export.csv')
-async function loadRows(){const rows=await api('/api/reports');S.rows=rows.map(r=>({id:r.id,n:r.report_name,t:r.report_type,d:r.department_scope||'All Départements',g:(r.generated_date?String(r.generated_date).slice(0,10):new Date().toISOString().slice(0,10)),c:r.created_by||'HR Admin',s:r.status}));S.p=1;fillDep();updateOverview();draw()}
-templates();charts();loadRows().catch(err=>alert('Échoué to load reports: '+err.message));
+const reportParams=new URLSearchParams(window.location.search);if(reportParams.get('action')==='create')open('createModal')
+async function loadRows(){const rows=await api('/api/reports');S.rows=mapRows(rows);S.p=1;fillDep();updateOverview();draw()}
+templates();renderDemoData();charts();loadRows().catch(()=>{})
 })();
 </script>
   <script src="./js/db-sync.js"></script>

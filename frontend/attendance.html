@@ -208,9 +208,9 @@
     }
 
     .status.present { background: var(--ok-bg); color: var(--ok); border-color: #b8ebd2; }
-    .status.late { background: var(--warn-bg); color: var(--warn); border-color: #ffe1a6; }
+    .status.retard { background: var(--warn-bg); color: var(--warn); border-color: #ffe1a6; }
     .status.absent { background: var(--danger-bg); color: var(--danger); border-color: #ffc9c9; }
-    .status.remote { background: var(--remote-bg); color: var(--remote); border-color: #c7d8ff; }
+    .status.teletravail { background: var(--remote-bg); color: var(--remote); border-color: #c7d8ff; }
 
     .actions { display: flex; gap: 6px; }
 
@@ -227,29 +227,6 @@
 
     .check-widget .line { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0; color: #36579d; }
     .check-widget .cta { display: flex; gap: 8px; margin-top: 10px; }
-
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      font-size: 0.82rem;
-    }
-
-    .day {
-      border: 1px solid #e1e9ff;
-      border-radius: 10px;
-      background: #fbfdff;
-      min-height: 48px;
-      display: grid;
-      place-items: center;
-      color: #254483;
-      font-weight: 700;
-    }
-
-    .tag-p { color: var(--ok); }
-    .tag-a { color: var(--danger); }
-    .tag-l { color: var(--warn); }
-    .tag-r { color: var(--remote); }
 
     .chart-card canvas { width: 100% !important; height: 230px !important; }
 
@@ -350,7 +327,7 @@
       <header class="header">
         <h1>Gestion de la présence</h1>
         <div class="header-actions">
-          <label class="kpi-title" for="headerDate" style="margin:0;">Select Date</label>
+          <label class="kpi-title" for="headerDate" style="margin:0;">Sélectionner une date</label>
           <input id="headerDate" class="date-input" type="date" />
           <button id="exportPdfBtn" class="btn" type="button">Exporter en PDF</button>
           <button id="exportExcelBtn" class="btn" type="button">Exporter en Excel</button>
@@ -358,10 +335,10 @@
       </header>
 
       <section class="stats">
-        <article class="card"><p class="kpi-title">Présent Aujourd'hui</p><p id="kPrésent" class="kpi-value">0</p></article>
+        <article class="card"><p class="kpi-title">Présents aujourd'hui</p><p id="kPrésent" class="kpi-value">0</p></article>
         <article class="card"><p class="kpi-title">Absent</p><p id="kAbsent" class="kpi-value">0</p></article>
-        <article class="card"><p class="kpi-title">En retard Arrivals</p><p id="kEn retard" class="kpi-value">0</p></article>
-        <article class="card"><p class="kpi-title">Télétravail Workers</p><p id="kRemote" class="kpi-value">0</p></article>
+        <article class="card"><p class="kpi-title">Arrivées en retard</p><p id="kEn retard" class="kpi-value">0</p></article>
+        <article class="card"><p class="kpi-title">Employés en télétravail</p><p id="kRemote" class="kpi-value">0</p></article>
       </section>
 
       <section class="controls">
@@ -383,10 +360,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>Employee Nom</th>
+                  <th>Nom de l'employé</th>
                   <th>Département</th>
-                  <th>Check-In</th>
-                  <th>Check-Out</th>
+                  <th>Heure d'arrivée</th>
+                  <th>Heure de départ</th>
                   <th>Statut</th>
                   <th>Actions</th>
                 </tr>
@@ -396,15 +373,15 @@
           </article>
 
           <div class="footer-bar">
-            <button id="prevBtn" class="page-btn" type="button">&lt; Previous</button>
+            <button id="prevBtn" class="page-btn" type="button">&lt; Précédent</button>
             <button class="page-btn" data-page="1" type="button">1</button>
             <button class="page-btn" data-page="2" type="button">2</button>
             <button class="page-btn" data-page="3" type="button">3</button>
-            <button id="nextBtn" class="page-btn" type="button">Next &gt;</button>
+            <button id="nextBtn" class="page-btn" type="button">Suivant &gt;</button>
           </div>
 
           <article class="card chart-card">
-            <h2 class="section-title">Weekly Présence Overview</h2>
+            <h2 class="section-title">Aperçu hebdomadaire de la présence</h2>
             <canvas id="weeklyChart"></canvas>
           </article>
         </div>
@@ -420,11 +397,6 @@
             </div>
           </article>
 
-          <article class="card">
-            <h2 class="section-title">Présence Calendar</h2>
-            <div class="calendar-grid" id="calendarGrid"></div>
-            <p class="kpi-title" style="margin-top:8px;">P = Présent, A = Absent, L = En retard, R = Télétravail</p>
-          </article>
         </div>
       </section>
     </main>
@@ -432,10 +404,10 @@
 
   <div id="detailsModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
-      <h2 id="detailsTitle">Présence Details</h2>
+      <h2 id="detailsTitle">Détails de présence</h2>
       <table class="mini-table">
         <thead>
-          <tr><th>Date</th><th>Check-In</th><th>Check-Out</th><th>Statut</th></tr>
+          <tr><th>Date</th><th>Heure d'arrivée</th><th>Heure de départ</th><th>Statut</th></tr>
         </thead>
         <tbody id="historyTbody"></tbody>
       </table>
@@ -466,7 +438,7 @@
         data: []
       };
 
-      const menuItems = ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Rapports', 'Paramètres', 'Déconnexion'];
+      const menuItems = ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion'];
       const menu = document.getElementById('menu');
       const attendanceTbody = document.getElementById('attendanceTbody');
       const searchInput = document.getElementById('searchInput');
@@ -475,7 +447,6 @@
       const dateFilter = document.getElementById('dateFilter');
       const prevBtn = document.getElementById('prevBtn');
       const nextBtn = document.getElementById('nextBtn');
-      const calendarGrid = document.getElementById('calendarGrid');
       const checkInText = document.getElementById('checkInText');
       const checkOutText = document.getElementById('checkOutText');
       const checkInBtn = document.getElementById('checkInBtn');
@@ -501,7 +472,6 @@
             if (item === 'Présence') window.location.href = './attendance.html';
             if (item === 'Gestion des congés') window.location.href = './leave-management.html';
             if (item === 'Paie') window.location.href = './payroll.html';
-            if (item === 'Rapports') window.location.href = './reports.html';
             if (item === 'Paramètres') window.location.href = './settings.html';
             if (item === 'Déconnexion') {
               sessionStorage.clear();
@@ -541,9 +511,9 @@
 
       function statusClass(status) {
         if (status === 'Présent') return 'present';
-        if (status === 'En retard') return 'late';
+        if (status === 'En retard') return 'retard';
         if (status === 'Absent') return 'absent';
-        return 'remote';
+        return 'teletravail';
       }
 
       function updatePagination(total) {
@@ -597,7 +567,7 @@
           data: {
             labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
             datasets: [{
-              label: 'Présence Rate',
+              label: 'Taux de présence',
               data: [0, 0, 0, 0, 0],
               borderColor: '#2e66ff',
               backgroundColor: 'rgba(46, 102, 255, 0.14)',
@@ -635,27 +605,12 @@
         } catch (_error) {}
       }
 
-      function renderCalendar() {
-        const tags = ['P', 'P', 'L', 'P', 'A', 'R', 'P', 'P', 'P', 'L', 'P', 'A', 'P', 'R'];
-        calendarGrid.innerHTML = '';
-        tags.forEach(function (t, i) {
-          const div = document.createElement('div');
-          let cls = 'tag-p';
-          if (t === 'A') cls = 'tag-a';
-          if (t === 'L') cls = 'tag-l';
-          if (t === 'R') cls = 'tag-r';
-          div.className = 'day';
-          div.innerHTML = '<span>' + (i + 1) + '</span><span class="' + cls + '">' + t + '</span>';
-          calendarGrid.appendChild(div);
-        });
-      }
-
       function nowTime() {
         return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
       }
 
       function exportExcel() {
-        const headers = ['Employee Nom', 'Département', 'Check-In', 'Check-Out', 'Statut', 'Date'];
+        const headers = ["Nom de l'employé", 'Département', "Heure d'arrivée", 'Heure de départ', 'Statut', 'Date'];
         const rows = filteredRows().map(function (r) { return [r.name, r.department, r.checkIn, r.checkOut, r.status, r.date]; });
         const csv = [headers].concat(rows).map(function (line) {
           return line.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
@@ -673,7 +628,7 @@
       }
 
       async function openDetails(row) {
-        detailsTitle.textContent = 'Présence Details - ' + row.name;
+        detailsTitle.textContent = 'Détails de présence - ' + row.name;
         historyTbody.innerHTML = '';
         const history = await api('/api/attendance/' + row.employeeId + '/history');
         history.forEach(function (h) {
@@ -735,7 +690,7 @@
           checkInText.textContent = nowTime();
           await loadData();
         } catch (error) {
-          alert('Check-in failed: ' + error.message);
+          alert("L'enregistrement de l'arrivée a échoué : " + error.message);
         }
       });
       checkOutBtn.addEventListener('click', async function () {
@@ -748,7 +703,7 @@
           checkOutText.textContent = nowTime();
           await loadData();
         } catch (error) {
-          alert('Check-out failed: ' + error.message);
+          alert("L'enregistrement du départ a échoué : " + error.message);
         }
       });
 
@@ -766,9 +721,8 @@
 
       renderMenu();
       renderChart();
-      renderCalendar();
       loadWeeklyChart();
-      loadData().catch(function (error) { alert('Échoué to load attendance: ' + error.message); });
+      loadData().catch(function (error) { alert("Échec du chargement de la présence : " + error.message); });
     })();
   </script>
 </body>

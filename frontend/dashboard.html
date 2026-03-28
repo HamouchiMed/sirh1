@@ -315,7 +315,7 @@
 
       <section class="stats">
         <article class="card"><p class="kpi-title">Total Employés</p><p id="kTotalEmployees" class="kpi-value">0</p></article>
-        <article class="card"><p class="kpi-title">Employés on Leave</p><p id="kOnLeave" class="kpi-value">0</p></article>
+        <article class="card"><p class="kpi-title">Employés en congé</p><p id="kOnLeave" class="kpi-value">0</p></article>
         <article class="card"><p class="kpi-title">Présence Aujourd'hui</p><p id="kAttendance" class="kpi-value">0%</p></article>
         <article class="card"><p class="kpi-title">Demandes de congé en attente</p><p id="kPendingLeaves" class="kpi-value">0</p></article>
       </section>
@@ -333,7 +333,7 @@
           </article>
 
           <article class="card">
-            <h2 class="section-title">Charts & Analytics</h2>
+            <h2 class="section-title">Graphiques et analyses</h2>
             <div class="charts">
               <div class="card chart-card" style="padding:10px;">
                 <canvas id="growthChart"></canvas>
@@ -357,10 +357,9 @@
           <article class="card">
             <h2 class="section-title">Actions rapides</h2>
             <div class="actions">
-              <button class="action-btn" type="button">Ajouter un employé</button>
-              <button class="action-btn" type="button">Créer un contrat</button>
-              <button class="action-btn" type="button">Approuver un congé</button>
-              <button class="action-btn" type="button">Générer un rapport</button>
+              <button class="action-btn" type="button" data-quick-action="add-employee">Ajouter un employé</button>
+              <button class="action-btn" type="button" data-quick-action="create-contract">Créer un contrat</button>
+              <button class="action-btn" type="button" data-quick-action="approve-leave">Approuver un congé</button>
             </div>
           </article>
 
@@ -389,14 +388,14 @@
       const roles = {
         hr_admin: {
           label: 'HR Admin',
-          menu: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Rapports', 'Paramètres', 'Déconnexion']
+          menu: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
         },
         manager: {
-          label: 'Manager',
-          menu: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Rapports', 'Paramètres', 'Déconnexion']
+          label: 'Responsable',
+          menu: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Paramètres', 'Déconnexion']
         },
         employee: {
-          label: 'Employee',
+          label: 'Employé',
           menu: ['Tableau de bord', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
         }
       };
@@ -411,6 +410,7 @@
       const profileBtn = document.getElementById('profileBtn');
       const profileMenu = document.getElementById('profileMenu');
       const logoutTop = document.getElementById('logoutTop');
+      const quickActionButtons = document.querySelectorAll('[data-quick-action]');
 
       roleBadge.textContent = 'Rôle : ' + roles[currentUser.role].label;
       profileBtn.textContent = currentUser.name + ' ▾';
@@ -439,10 +439,6 @@
           }
           if (item === 'Paie') {
             window.location.href = './payroll.html';
-            return;
-          }
-          if (item === 'Rapports') {
-            window.location.href = './reports.html';
             return;
           }
           if (item === 'Paramètres') {
@@ -482,12 +478,30 @@
 
       logoutTop.addEventListener('click', logout);
 
+      quickActionButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          const action = button.getAttribute('data-quick-action');
+          if (action === 'add-employee') {
+            window.location.href = './employees.html?action=add';
+            return;
+          }
+          if (action === 'create-contract') {
+            window.location.href = './employees.html?action=add&focus=contractType';
+            return;
+          }
+          if (action === 'approve-leave') {
+            window.location.href = './leave-management.html?status=Pending';
+            return;
+          }
+        });
+      });
+
       const growthChart = new Chart(document.getElementById('growthChart'), {
         type: 'line',
         data: {
           labels: ['Jan', 'Feb', 'Mar', 'Apr'],
           datasets: [{
-            label: 'Employee Growth',
+            label: 'Croissance des employés',
             data: [40, 45, 50, 58],
             borderColor: '#2e66ff',
             backgroundColor: 'rgba(46, 102, 255, 0.15)',
@@ -504,7 +518,7 @@
         data: {
           labels: ['En attente', 'Approuvé', 'Rejeté'],
           datasets: [{
-            label: 'Leave Statistics',
+            label: 'Statistiques des congés',
             data: [3, 16, 2],
             backgroundColor: ['#f59e0b', '#12b76a', '#ef4444'],
             borderRadius: 8
@@ -538,7 +552,7 @@
         tbody.innerHTML = '';
         data.recentEmployees.forEach(function (r) {
           const tr = document.createElement('tr');
-          tr.innerHTML = '<td>' + r.name + '</td><td>' + (r.department || 'N/A') + '</td><td>' + (r.position_title || 'Employee') + '</td>';
+          tr.innerHTML = '<td>' + r.name + '</td><td>' + (r.department || 'N/A') + '</td><td>' + (r.position_title || 'Employé') + '</td>';
           tbody.appendChild(tr);
         });
         if (!data.recentEmployees.length) {
@@ -548,10 +562,10 @@
         const notifications = document.getElementById('notificationsList');
         notifications.innerHTML = '';
         const notifItems = [
-          data.cards.pendingLeaveRequests + ' leave requests waiting for approval',
-          data.today.absent + ' absences recorded today',
-          'Présence issues to review',
-          'Missing employee documents'
+          data.cards.pendingLeaveRequests + ' demandes de congé en attente de validation',
+          data.today.absent + " absences enregistrées aujourd'hui",
+          'Problèmes de présence à vérifier',
+          "Documents d'employés manquants"
         ];
         notifItems.forEach(function (n) {
           const li = document.createElement('li');
@@ -562,10 +576,10 @@
         const today = document.getElementById('todayList');
         today.innerHTML = '';
         [
-          data.today.absent + ' employees absent',
-          data.today.pendingLeaves + ' leave requests pending',
-          data.today.newEmployees + ' new employee added',
-          data.today.meetings + ' meetings scheduled'
+          data.today.absent + ' employés absents',
+          data.today.pendingLeaves + ' demandes de congé en attente',
+          data.today.newEmployees + ' nouvel employé ajouté',
+          data.today.meetings + ' réunions planifiées'
         ].forEach(function (t) {
           const li = document.createElement('li');
           li.textContent = t;

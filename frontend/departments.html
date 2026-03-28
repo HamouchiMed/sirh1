@@ -353,19 +353,19 @@
     <main class="main">
       <header class="header">
         <h1>Gestion des départements</h1>
-        <button id="openAddModalBtn" class="btn primary" type="button">+ Add Département</button>
+        <button id="openAddModalBtn" class="btn primary" type="button">+ Ajouter un département</button>
       </header>
 
       <section class="stats">
         <article class="card"><p class="kpi-title">Total Départements</p><p class="kpi-value" id="kpiDepartments">0</p></article>
         <article class="card"><p class="kpi-title">Total Employés</p><p class="kpi-value" id="kpiEmployees">0</p></article>
-        <article class="card"><p class="kpi-title">Largest Département</p><p class="kpi-value" id="kpiLargest">-</p></article>
-        <article class="card"><p class="kpi-title">New Départements This Month</p><p class="kpi-value" id="kpiNew">0</p></article>
+        <article class="card"><p class="kpi-title">Plus grand département</p><p class="kpi-value" id="kpiLargest">-</p></article>
+        <article class="card"><p class="kpi-title">Nouveaux départements ce mois-ci</p><p class="kpi-value" id="kpiNew">0</p></article>
       </section>
 
       <section class="controls">
         <input id="searchInput" class="search" type="text" placeholder="Rechercher un département..." />
-        <select id="managerFilter" class="select"><option value="">Manager</option></select>
+        <select id="managerFilter" class="select"><option value="">Responsable</option></select>
         <select id="sizeFilter" class="select">
           <option value="">Département size</option>
           <option value="small">Small (<= 7)</option>
@@ -376,10 +376,10 @@
       </section>
 
       <div class="bulk-bar">
-        <div id="selectedInfo" class="kpi-title">0 selected</div>
+        <div id="selectedInfo" class="kpi-title">0 sélectionné</div>
         <div class="bulk-actions">
           <button id="deleteSelectedBtn" class="btn" type="button">Supprimer la sélection</button>
-          <button id="exportBtn" class="btn" type="button">Export Départements</button>
+          <button id="exportBtn" class="btn" type="button">Exporter les départements</button>
         </div>
       </div>
 
@@ -389,8 +389,8 @@
             <tr>
               <th><input id="selectAll" type="checkbox" /></th>
               <th>Département Nom</th>
-              <th>Manager</th>
-              <th>Employés Count</th>
+              <th>Responsable</th>
+              <th>Nombre d'employés</th>
               <th>Date de création</th>
               <th>Actions</th>
             </tr>
@@ -400,16 +400,16 @@
       </section>
 
       <section class="chart-section card chart-card">
-        <h2 style="margin:0 0 10px;font-size:1rem;">Employés per Département</h2>
+        <h2 style="margin:0 0 10px;font-size:1rem;">Employés par département</h2>
         <canvas id="deptChart"></canvas>
       </section>
 
       <div class="footer-bar">
-        <button id="prevBtn" class="page-btn" type="button">&lt; Previous</button>
+        <button id="prevBtn" class="page-btn" type="button">&lt; Précédent</button>
         <button class="page-btn" data-page="1" type="button">1</button>
         <button class="page-btn" data-page="2" type="button">2</button>
         <button class="page-btn" data-page="3" type="button">3</button>
-        <button id="nextBtn" class="page-btn" type="button">Next &gt;</button>
+        <button id="nextBtn" class="page-btn" type="button">Suivant &gt;</button>
       </div>
     </main>
   </section>
@@ -417,15 +417,15 @@
   <div id="addModalBackdrop" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
       <div class="modal-head">
-        <h2>Add Département</h2>
+        <h2>Ajouter un département</h2>
         <button id="closeAddBtn" class="btn" type="button">Fermer</button>
       </div>
       <form id="departmentForm" novalidate>
         <div class="field"><label for="deptNom">Département Nom</label><input id="deptNom" required /></div>
-        <div class="field"><label for="deptManager">Manager</label><input id="deptManager" required /></div>
+        <div class="field"><label for="deptManager">Responsable</label><input id="deptManager" required /></div>
         <div class="field"><label for="deptDescription">Description</label><textarea id="deptDescription" required></textarea></div>
-        <div class="field"><label for="deptEmployeesCount">Number of Employés</label><input id="deptEmployeesCount" type="number" value="0" readonly /></div>
-        <div class="field"><label for="deptCreationDate">Creation Date</label><input id="deptCreationDate" type="date" required /></div>
+        <div class="field"><label for="deptEmployeesCount">Nombre d'employés</label><input id="deptEmployeesCount" type="number" value="0" readonly /></div>
+        <div class="field"><label for="deptCreationDate">Date de création</label><input id="deptCreationDate" type="date" required /></div>
         <div class="modal-actions">
           <button id="cancelAddBtn" class="btn" type="button">Annuler</button>
           <button class="btn primary" type="submit">Enregistrer Département</button>
@@ -437,15 +437,15 @@
   <div id="detailsModalBackdrop" class="modal-backdrop" aria-hidden="true">
     <div class="modal">
       <div class="modal-head">
-        <h2>Département Details</h2>
+        <h2>Détails du département</h2>
         <button id="closeDetailsBtn" class="btn" type="button">Fermer</button>
       </div>
-      <div class="field"><label>Département name</label><input id="viewNom" readonly /></div>
-      <div class="field"><label>Manager</label><input id="viewManager" readonly /></div>
-      <div class="field"><label>Employee count</label><input id="viewCount" readonly /></div>
+      <div class="field"><label>Nom du département</label><input id="viewNom" readonly /></div>
+      <div class="field"><label>Responsable</label><input id="viewManager" readonly /></div>
+      <div class="field"><label>Nombre d'employés</label><input id="viewCount" readonly /></div>
       <div class="field"><label>Description</label><textarea id="viewDescription" readonly></textarea></div>
       <div class="field">
-        <label>Employés in this department</label>
+        <label>Employés de ce département</label>
         <ul id="viewEmployeesList" class="list"></ul>
       </div>
     </div>
@@ -532,7 +532,7 @@
             manager: 'Yassine Ben',
             employeesCount: 9,
             createdDate: '2026-03-02',
-            description: 'Sales strategy, account management, and pipeline growth.',
+            description: 'Stratégie commerciale, gestion des comptes et développement du portefeuille.',
             employees: [
               { name: 'Yassine Ben', role: 'Sales Manager' }
             ]
@@ -540,7 +540,7 @@
         ]
       };
 
-      const menuItems = ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Rapports', 'Paramètres', 'Déconnexion'];
+      const menuItems = ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion'];
 
       const menu = document.getElementById('menu');
       const searchInput = document.getElementById('searchInput');
@@ -605,7 +605,6 @@
             if (item === 'Présence') window.location.href = './attendance.html';
             if (item === 'Gestion des congés') window.location.href = './leave-management.html';
             if (item === 'Paie') window.location.href = './payroll.html';
-            if (item === 'Rapports') window.location.href = './reports.html';
             if (item === 'Paramètres') window.location.href = './settings.html';
             if (item === 'Déconnexion') {
               sessionStorage.clear();
@@ -640,7 +639,7 @@
       function updateManagerFilter() {
         const current = managerFilter.value;
         const managers = Array.from(new Set(state.departments.map(function (d) { return d.manager; }))).sort();
-        managerFilter.innerHTML = '<option value="">Manager</option>';
+        managerFilter.innerHTML = '<option value="">Responsable</option>';
         managers.forEach(function (m) {
           const opt = document.createElement('option');
           opt.value = m;
@@ -681,7 +680,7 @@
       }
 
       function updateSelectedInfo() {
-        selectedInfo.textContent = state.selected.size + ' selected';
+        selectedInfo.textContent = state.selected.size + ' sélectionné';
       }
 
       function renderTable() {
@@ -727,7 +726,7 @@
           data: {
             labels: labels,
             datasets: [{
-              label: 'Employés per Département',
+              label: 'Employés par département',
               data: values,
               backgroundColor: ['#2e66ff', '#5c8bff', '#7ea2ff', '#a7c1ff', '#c4d7ff', '#d7e4ff'],
               borderRadius: 10
@@ -772,7 +771,7 @@
       }
 
       function exportDepartments() {
-        const headers = ['Département Nom', 'Manager', 'Employés Count', 'Date de création'];
+        const headers = ['Nom du département', 'Responsable', "Nombre d'employés", 'Date de création'];
         const rows = state.departments.map(function (d) { return [d.name, d.manager, d.employeesCount, d.createdDate]; });
         const csv = [headers].concat(rows).map(function (line) {
           return line.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
