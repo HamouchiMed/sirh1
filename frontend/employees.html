@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <title>SIRH - Gestion des employés</title>
   <style>
     :root {
-      --bg: #f2f6ff;
+      --bg: #f9fafb;
       --surface: #ffffff;
-      --primary: #2e66ff;
-      --primary-2: #5c8bff;
-      --text: #132a63;
-      --muted: #6f7da6;
-      --line: #dfe7fb;
+      --primary: #f26b21;
+      --primary-2: #f9a01b;
+      --text: #1a1511;
+      --muted: #8c7b70;
+      --line: #f2e6dd;
       --ok-bg: #e9f9f1;
       --ok: #12b76a;
       --warn-bg: #fff7e6;
       --warn: #f59e0b;
       --danger-bg: #ffecec;
       --danger: #ef4444;
-      --shadow: 0 18px 40px rgba(26, 74, 184, 0.12);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", "Poppins", Arial, sans-serif;
+      font-family: 'Outfit', sans-serif;
       background:
-        radial-gradient(900px 500px at -10% -20%, #dbe6ff 0%, transparent 65%),
-        radial-gradient(900px 500px at 110% 120%, #dae6ff 0%, transparent 65%),
         var(--bg);
       color: var(--text);
       height: 100vh;
@@ -44,44 +45,13 @@
       padding: clamp(8px, 1.5vh, 14px);
     }
 
-    .sidebar {
-      background: linear-gradient(170deg, #1f4fce, #2d67f6 64%, #4d82ff);
-      color: #fff;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      height: calc(100vh - clamp(16px, 3vh, 28px));
-      position: sticky;
-      top: 14px;
-      overflow: auto;
-    }
+    
 
-    .sidebar h3 {
-      margin: 2px 10px 14px;
-      font-size: 1rem;
-      font-weight: 800;
-    }
+    
 
-    .menu { display: grid; gap: 8px; flex: 1; }
+    
 
-    .menu-item {
-      border: 0;
-      background: transparent;
-      color: #e8efff;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .menu-item:hover, .menu-item.active {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateX(2px);
-    }
+    
 
     .main {
       background: rgba(255, 255, 255, 0.84);
@@ -110,7 +80,7 @@
       border: 1px solid #d7e4ff;
       background: #f5f9ff;
       color: #204da5;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 12px;
       font-weight: 700;
       cursor: pointer;
@@ -136,7 +106,7 @@
     .card {
       background: var(--surface);
       border: 1px solid #e5ecff;
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 14px;
       box-shadow: 0 9px 20px rgba(25, 66, 161, 0.08);
     }
@@ -155,7 +125,7 @@
       width: 100%;
       height: 44px;
       border: 1px solid #dbe5ff;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #fbfdff;
       padding: 0 12px;
       color: #23417f;
@@ -172,7 +142,7 @@
     .table-wrap {
       background: #fff;
       border: 1px solid #e5ecff;
-      border-radius: 16px;
+      border-radius: 20px;
       box-shadow: 0 9px 20px rgba(25, 66, 161, 0.06);
       overflow: auto;
     }
@@ -205,7 +175,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: linear-gradient(140deg, #8fb1ff, #5c8bff);
+      background: linear-gradient(140deg, #fbc57b, #f9a01b);
       color: #fff;
       display: grid;
       place-items: center;
@@ -365,9 +335,9 @@
 
     @media (max-width: 1120px) {
       .page { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
-      .sidebar { position: static; min-height: auto; height: auto; overflow: visible; }
+      
       .main { height: auto; overflow: visible; }
-      .menu { grid-template-columns: 1fr 1fr; }
+      
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .controls { grid-template-columns: 1fr 1fr; }
     }
@@ -376,14 +346,14 @@
       body { height: auto; overflow: auto; }
       .stats { grid-template-columns: 1fr; }
       .controls { grid-template-columns: 1fr; }
-      .menu { grid-template-columns: 1fr; }
+      
       .form-grid { grid-template-columns: 1fr; }
       .header { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-height: 820px) and (min-width: 1121px) {
       .page { gap: 12px; }
-      .sidebar { padding: 14px 12px; }
+      
       .main { padding: 12px; }
       .header { margin-bottom: 10px; }
       .header h1 { font-size: 1.2rem; }
@@ -396,12 +366,95 @@
       .action-btn { padding: 5px 8px; font-size: 0.75rem; }
       .footer-bar { margin-top: 10px; }
     }
-  </style>
+  
+    .btn.primary {
+      transition: all 0.3s ease;
+    }
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(242, 107, 33, 0.3);
+    }
+    .primary-btn {
+      transition: all 0.3s ease;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(242, 107, 33, 0.3);
+    }
+    tbody tr {
+      transition: background 0.2s ease;
+    }
+    tbody tr:hover {
+      background: #fafafc;
+    }
+
+    .sidebar {
+      background: #ffffff;
+      border: 1px solid #f3f4f6;
+      border-radius: 20px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - clamp(16px, 3vh, 28px));
+      position: sticky;
+      top: 14px;
+      overflow: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .sidebar h3 {
+      margin: 6px 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .menu {
+      display: grid;
+      gap: 6px;
+      flex: 1;
+    }
+    .menu-item {
+      border: 0;
+      background: transparent;
+      color: #4b5563;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      
+      position: relative;
+    }
+    
+    .menu-item.active {
+      background: #fff5f0;
+      color: var(--primary, #f26b21);
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .menu-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: var(--primary, #f26b21);
+      border-radius: 0 4px 4px 0;
+    }
+</style>
 </head>
 <body>
   <section class="page">
     <aside class="sidebar">
-      <h3>SIRH</h3>
+      <div style="margin: 0 10px 24px; text-align: center;">
+      <svg viewBox="0 0 100 100" style="width: 48px; height: 48px; display: block; margin: 0 auto 12px;">
+        <circle cx="50" cy="50" r="48" fill="#f26b21"/>
+        <path d="M50 15 C50 15, 20 45, 20 65 C20 85, 35 95, 50 95 C65 95, 80 85, 80 65 C80 45, 50 15, 50 15 Z M50 35 C60 45, 68 55, 68 65 C68 76, 60 83, 50 83 C40 83, 32 76, 32 65 C32 55, 40 45, 50 35 Z" fill="#ffffff"/>
+      </svg>
+      <div style="font-size: 1.1rem; font-weight: 800; line-height: 1.1; margin-bottom: 2px; text-transform: uppercase; color: #f26b21;">Ouchari Sud</div>
+      </div>
       <nav id="menu" class="menu"></nav>
     </aside>
 
@@ -525,9 +578,9 @@
       };
 
       const roles = {
-        hr_admin: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion'],
-        manager: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Paramètres', 'Déconnexion'],
-        employee: ['Tableau de bord', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
+        hr_admin: ['Tableau de bord', 'Employés', 'Départements', 'Paramètres', 'Déconnexion'],
+        manager: ['Tableau de bord', 'Employés', 'Paramètres', 'Déconnexion'],
+        employee: ['Tableau de bord', 'Paramètres', 'Déconnexion']
       };
 
       const menuEl = document.getElementById('menu');
@@ -713,18 +766,9 @@
               window.location.href = './departments.html';
               return;
             }
-            if (item === 'Présence') {
-              window.location.href = './attendance.html';
-              return;
-            }
-            if (item === 'Gestion des congés') {
-              window.location.href = './leave-management.html';
-              return;
-            }
-            if (item === 'Paie') {
-              window.location.href = './payroll.html';
-              return;
-            }
+
+
+
             if (item === 'Paramètres') {
               window.location.href = './settings.html';
               return;

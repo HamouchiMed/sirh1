@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <title>SIRH - Tableau de bord</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
+    <style>
     :root {
-      --bg: #f2f6ff;
+      --bg: #f9fafb;
       --surface: #ffffff;
-      --primary: #2e66ff;
-      --primary-2: #5c8bff;
-      --text: #132a63;
-      --muted: #6f7da6;
-      --line: #dfe7fb;
+      --primary: #f26b21;
+      --primary-2: #f9a01b;
+      --text: #1a1511;
+      --muted: #8c7b70;
+      --line: #f2e6dd;
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
-      --shadow: 0 18px 40px rgba(26, 74, 184, 0.12);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", "Poppins", Arial, sans-serif;
+      font-family: 'Outfit', sans-serif;
       background:
-        radial-gradient(900px 500px at -10% -20%, #dbe6ff 0%, transparent 65%),
-        radial-gradient(900px 500px at 110% 120%, #dae6ff 0%, transparent 65%),
         var(--bg);
       color: var(--text);
       height: 100vh;
@@ -42,48 +42,13 @@
       padding: clamp(8px, 1.5vh, 14px);
     }
 
-    .sidebar {
-      background: linear-gradient(170deg, #1f4fce, #2d67f6 64%, #4d82ff);
-      color: #fff;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      height: calc(100vh - clamp(16px, 3vh, 28px));
-      position: sticky;
-      top: 14px;
-      overflow: auto;
-    }
+    
 
-    .sidebar h3 {
-      margin: 2px 10px 14px;
-      font-size: 1rem;
-      font-weight: 800;
-    }
+    
 
-    .menu {
-      display: grid;
-      gap: 8px;
-      flex: 1;
-    }
+    
 
-    .menu-item {
-      border: 0;
-      background: transparent;
-      color: #e8efff;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .menu-item:hover, .menu-item.active {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateX(2px);
-    }
+    
 
     .main {
       background: rgba(255, 255, 255, 0.82);
@@ -118,7 +83,7 @@
       border: 1px solid #dbe5ff;
       background: #f8fbff;
       color: #294a90;
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 12px;
       font-weight: 700;
       cursor: pointer;
@@ -164,7 +129,7 @@
     .card {
       background: var(--surface);
       border: 1px solid #e5ecff;
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 14px;
       box-shadow: 0 9px 20px rgba(25, 66, 161, 0.08);
     }
@@ -205,8 +170,8 @@
     .action-btn {
       border: 1px solid #dce6ff;
       background: #f8fbff;
-      color: #1f4fce;
-      border-radius: 12px;
+      color: #e55a15;
+      border-radius: 10px;
       padding: 11px;
       text-align: center;
       cursor: pointer;
@@ -249,7 +214,7 @@
       padding: 6px 10px;
       border-radius: 999px;
       background: #edf3ff;
-      color: #1f4fce;
+      color: #e55a15;
       font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid #d7e4ff;
@@ -260,22 +225,22 @@
       .layout { grid-template-columns: 1fr; }
       .charts { grid-template-columns: 1fr; }
       .dashboard-page { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
-      .sidebar { position: static; min-height: auto; height: auto; overflow: visible; }
+      
       .main { height: auto; overflow: visible; }
-      .menu { grid-template-columns: 1fr 1fr; }
+      
     }
 
     @media (max-width: 640px) {
       body { height: auto; overflow: auto; }
       .stats { grid-template-columns: 1fr; }
-      .menu { grid-template-columns: 1fr; }
+      
       .top { flex-direction: column; }
       .actions { grid-template-columns: 1fr; }
     }
 
     @media (max-height: 820px) and (min-width: 1121px) {
       .dashboard-page { gap: 12px; }
-      .sidebar { padding: 14px 12px; }
+      
       .main { padding: 12px; }
       .top { margin-bottom: 10px; }
       .welcome h1 { font-size: 1.2rem; }
@@ -286,24 +251,86 @@
       .notif-list, .today-list { gap: 5px; font-size: 0.88rem; }
       th, td { padding: 8px; }
     }
-  </style>
+  
+    .sidebar {
+      background: #ffffff;
+      border: 1px solid #f3f4f6;
+      border-radius: 20px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - clamp(16px, 3vh, 28px));
+      position: sticky;
+      top: 14px;
+      overflow: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    }
+    .sidebar h3 {
+      margin: 6px 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .menu {
+      display: grid;
+      gap: 6px;
+      flex: 1;
+    }
+    .menu-item {
+      border: 0;
+      background: transparent;
+      color: #4b5563;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      
+      position: relative;
+    }
+    
+    .menu-item.active {
+      background: #fff5f0;
+      color: var(--primary, #f26b21);
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .menu-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: var(--primary, #f26b21);
+      border-radius: 0 4px 4px 0;
+    }
+</style>
 </head>
 <body>
   <section class="dashboard-page">
     <aside class="sidebar">
-      <h3>SIRH</h3>
+      <div style="margin: 0 10px 24px; text-align: center;">
+      <svg viewBox="0 0 100 100" style="width: 48px; height: 48px; display: block; margin: 0 auto 12px;">
+        <circle cx="50" cy="50" r="48" fill="#f26b21"/>
+        <path d="M50 15 C50 15, 20 45, 20 65 C20 85, 35 95, 50 95 C65 95, 80 85, 80 65 C80 45, 50 15, 50 15 Z M50 35 C60 45, 68 55, 68 65 C68 76, 60 83, 50 83 C40 83, 32 76, 32 65 C32 55, 40 45, 50 35 Z" fill="#ffffff"/>
+      </svg>
+      <div style="font-size: 1.1rem; font-weight: 800; line-height: 1.1; margin-bottom: 2px; text-transform: uppercase; color: #f26b21;">Ouchari Sud</div>
+      </div>
       <nav id="menu" class="menu"></nav>
     </aside>
 
     <main class="main">
       <div class="top">
         <div class="welcome">
-          <h1>Bienvenue, Mohamed<br/>Voici un aperçu de votre système RH aujourd&rsquo;hui.</h1>
+          <h1 id="welcomeTitle">Bienvenue, <br/>Voici un aperçu de votre système RH aujourd&rsquo;hui.</h1>
           <span id="roleBadge" class="role-badge"></span>
         </div>
 
         <div class="profile">
-          <button id="profileBtn" class="profile-btn" type="button">Mohamed ▾</button>
+          <button id="profileBtn" class="profile-btn" type="button">Profil ▾</button>
           <div id="profileMenu" class="profile-menu">
             <button type="button">Profil</button>
             <button type="button">Paramètres</button>
@@ -332,20 +359,7 @@
             </table>
           </article>
 
-          <article class="card">
-            <h2 class="section-title">Graphiques et analyses</h2>
-            <div class="charts">
-              <div class="card chart-card" style="padding:10px;">
-                <canvas id="growthChart"></canvas>
-              </div>
-              <div class="card chart-card" style="padding:10px;">
-                <canvas id="leaveChart"></canvas>
-              </div>
-              <div class="card chart-card full" style="padding:10px;">
-                <canvas id="deptChart"></canvas>
-              </div>
-            </div>
-          </article>
+          
         </div>
 
         <div class="stack">
@@ -388,15 +402,15 @@
       const roles = {
         hr_admin: {
           label: 'HR Admin',
-          menu: ['Tableau de bord', 'Employés', 'Départements', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
+          menu: ['Tableau de bord', 'Employés', 'Départements', 'Paramètres', 'Déconnexion']
         },
         manager: {
           label: 'Responsable',
-          menu: ['Tableau de bord', 'Employés', 'Présence', 'Gestion des congés', 'Paramètres', 'Déconnexion']
+          menu: ['Tableau de bord', 'Employés', 'Paramètres', 'Déconnexion']
         },
         employee: {
           label: 'Employé',
-          menu: ['Tableau de bord', 'Présence', 'Gestion des congés', 'Paie', 'Paramètres', 'Déconnexion']
+          menu: ['Tableau de bord', 'Paramètres', 'Déconnexion']
         }
       };
 
@@ -412,7 +426,11 @@
       const logoutTop = document.getElementById('logoutTop');
       const quickActionButtons = document.querySelectorAll('[data-quick-action]');
 
-      roleBadge.textContent = 'Rôle : ' + roles[currentUser.role].label;
+      
+      roleBadge.textContent = 'Rôle : ' + (roles[currentUser.role] ? roles[currentUser.role].label : currentUser.role);
+      document.getElementById('welcomeTitle').innerHTML = 'Bienvenue, ' + currentUser.name + '<br/>Voici un aperçu de votre système RH aujourd\'hui.';
+      profileBtn.textContent = currentUser.name.split(' ')[0] + ' ▾';
+    
       profileBtn.textContent = currentUser.name + ' ▾';
 
       roles[currentUser.role].menu.forEach(function (item, index) {
@@ -429,18 +447,9 @@
             window.location.href = './departments.html';
             return;
           }
-          if (item === 'Présence') {
-            window.location.href = './attendance.html';
-            return;
-          }
-          if (item === 'Gestion des congés') {
-            window.location.href = './leave-management.html';
-            return;
-          }
-          if (item === 'Paie') {
-            window.location.href = './payroll.html';
-            return;
-          }
+
+
+
           if (item === 'Paramètres') {
             window.location.href = './settings.html';
             return;
@@ -496,51 +505,6 @@
         });
       });
 
-      const growthChart = new Chart(document.getElementById('growthChart'), {
-        type: 'line',
-        data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr'],
-          datasets: [{
-            label: 'Croissance des employés',
-            data: [40, 45, 50, 58],
-            borderColor: '#2e66ff',
-            backgroundColor: 'rgba(46, 102, 255, 0.15)',
-            tension: 0.35,
-            fill: true,
-            pointRadius: 4
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-
-      const leaveChart = new Chart(document.getElementById('leaveChart'), {
-        type: 'bar',
-        data: {
-          labels: ['En attente', 'Approuvé', 'Rejeté'],
-          datasets: [{
-            label: 'Statistiques des congés',
-            data: [3, 16, 2],
-            backgroundColor: ['#f59e0b', '#12b76a', '#ef4444'],
-            borderRadius: 8
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-
-      const deptChart = new Chart(document.getElementById('deptChart'), {
-        type: 'doughnut',
-        data: {
-          labels: ['HR', 'IT', 'Finance', 'Operations'],
-          datasets: [{
-            label: 'Département Distribution',
-            data: [22, 44, 28, 34],
-            backgroundColor: ['#2e66ff', '#5c8bff', '#9db9ff', '#c8d9ff'],
-            borderWidth: 1
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-
       async function loadSummary() {
         const data = await api('/api/dashboard/summary');
         document.getElementById('kTotalEmployees').textContent = data.cards.totalEmployees;
@@ -586,17 +550,7 @@
           today.appendChild(li);
         });
 
-        leaveChart.data.datasets[0].data = [
-          Number((data.leaveBreakdown.find(function (x) { return x.status === 'Pending'; }) || {}).total || 0),
-          Number((data.leaveBreakdown.find(function (x) { return x.status === 'Approved'; }) || {}).total || 0),
-          Number((data.leaveBreakdown.find(function (x) { return x.status === 'Rejected'; }) || {}).total || 0)
-        ];
-        leaveChart.update();
-
-        deptChart.data.labels = data.departmentDistribution.map(function (x) { return x.name; });
-        deptChart.data.datasets[0].data = data.departmentDistribution.map(function (x) { return x.total; });
-        deptChart.update();
-      }
+        }
 
       loadSummary().catch(function () {});
     })();
